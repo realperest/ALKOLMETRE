@@ -1,0 +1,43 @@
+---
+description: Alkolmetre reposu - dort bagimsiz deneme projesi kurallari
+alwaysApply: true
+---
+
+# Alkolmetre - Dort Bagimsiz Proje Yapisi
+
+## Ust klasor
+`alkolmetre` altinda dort deneme vardir. Ortak kod, shared lib veya capraz referans YASAK.
+
+## Klasorler
+
+| Klasor | Cihaz | Ortam |
+|--------|-------|-------|
+| CROWAR | CrowPanel 7" ESP32-S3 | Arduino C++ |
+| CROWPY | CrowPanel 7" ESP32-S3 | MicroPython |
+| WAVEAR | Waveshare/SAMM ESP32-S3-Touch-LCD-7 | Arduino C++ |
+| WAVEPY | Waveshare/SAMM ESP32-S3-Touch-LCD-7 | MicroPython |
+
+## Zorunlu kurallar
+
+1. Her klasor tamamen bagimsiz proje; sanki ayri repolar.
+2. Baska ana klasorden `#include`, `import`, `../CROWAR`, `../WAVEPY` vb. KULLANMA.
+3. Ortak `shared/`, `common/`, `lib` ust seviyede OLMAZ.
+4. Bir klasorde degisiklik yaparken sadece o klasorun dosyalarini duzenle.
+5. Kod ve yorumlar Turkce tercih; kullaniciya Turkce yanit ver.
+
+## Proje amaci (tum denemeler)
+
+Nefesle alkol olcumu (eglence/bilgilendirme; yasal olcum aleti degil).
+Donanim: MQ-3 (5V isitici), ADS1115 (I2C ADC), BME280 (I2C), 7" dokunmatik ekran, LVGL arayuz.
+Gelecek: OTA, fan ile hazne temizligi, durum makinesi ile olcum akisi.
+
+## WAVEAR ozel (Waveshare/SAMM)
+
+- Kart: ESP32-S3-Touch-LCD-7, 800x480 RGB, GT911 dokunmatik (I2C 8/9).
+- Harici sensor I2C: GPIO 10 SCL, GPIO 11 SDA (kart wiki/variant).
+- Arduino + ESP32_Display_Panel + LVGL v8.
+- Uretici ornekleri referans; kod yalnizca WAVEAR icinde.
+
+## CROWAR / CROWPY / WAVEPY
+
+Kendi klasorlerinde gelistirilecek; WAVEAR ile kod paylasilmaz.
